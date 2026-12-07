@@ -1,0 +1,19 @@
+---
+description: Cómo redactar y usar las specs (desarrollo guiado por especificaciones)
+globs: specs/**
+alwaysApply: false
+---
+
+# Specs
+
+- Cada spec vive en `specs/NNN-nombre-corto/`, con número correlativo de tres cifras, y se crea copiando `specs/_template/`.
+- **`requirements.md`:**
+  - Recoge el objetivo, el alcance y lo que queda fuera.
+  - Las historias de usuario siguen el formato "Como <rol> quiero <acción> para <beneficio>".
+  - Los criterios de aceptación siguen el formato EARS, con identificador `RA-n`: "CUANDO <evento> EL SISTEMA DEBE <respuesta>".
+- **`design.md`:** cómo se cumplen los requisitos (componentes, datos, rutas y decisiones). Enlaza los ADR en lugar de repetirlos.
+- **`tasks.md`:**
+  - Tareas `- [ ] Tn ...`, cada una de 2 horas como mucho y verificable.
+  - Cada tarea indica qué `RA-n` cubre y cómo se comprueba.
+- El estado de la spec va en la cabecera: `Borrador`, `En revisión`, `Aprobada`, `Implementada`. **No se implementa una spec que no esté `Aprobada`.**
+- Si la implementación obliga a cambiar la spec, actualiza la spec primero y avisa al autor.

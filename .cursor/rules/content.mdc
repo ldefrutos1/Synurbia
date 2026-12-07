@@ -1,0 +1,23 @@
+---
+description: Contenido de especies, lugares, rutas y datos geográficos
+globs: src/content/**, src/data/**
+alwaysApply: false
+---
+
+# Contenido y datos
+
+- **Rigor:** nunca inventes nombres científicos, ubicaciones, coordenadas, medidas, fechas ni datos ecológicos.
+  - Si no tienes una fuente fiable, deja el campo vacío y avísalo.
+  - Fuentes preferentes: [datos.madrid.es](https://datos.madrid.es), SEO/BirdLife, GBIF, el Real Jardín Botánico (CSIC) y Wikipedia solo como apoyo.
+- **Campos obligatorios en el frontmatter:**
+  - `sources`: una lista con `title` y `url`.
+  - `verified`: `false` hasta que una persona lo revise.
+  - `translationStatus`: `draft` o `reviewed`. Va en `en` y `de`.
+- **Mismo `id` en los tres idiomas:**
+  - Una entrada tiene el mismo `id` y el mismo nombre de fichero en `es/`, `en/` y `de/`.
+  - Los datos que no dependen del idioma (coordenadas, nombre científico, categoría) deben coincidir en los tres.
+- **GeoJSON:**
+  - Las coordenadas van en WGS84 (`[lon, lat]`) y cada feature lleva `properties.id`, que enlaza con el contenido.
+  - No metas textos traducibles en el GeoJSON.
+- **Imágenes:** solo propias o con licencia CC0, CC BY o CC BY-SA, indicando `author`, `license` y `sourceUrl`. Nunca uses imágenes generadas por IA para especies reales.
+- **Tono:** divulgativo, claro y apto para el público escolar (a partir de unos 8 años), sin perder el rigor.

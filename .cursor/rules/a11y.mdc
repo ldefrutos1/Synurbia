@@ -1,0 +1,24 @@
+---
+description: Accesibilidad WCAG 2.1 AA en la interfaz
+globs: src/components/**, src/layouts/**, src/pages/**
+alwaysApply: false
+---
+
+# Accesibilidad (WCAG 2.1 AA)
+
+- **HTML semántico:**
+  - Un solo `<h1>` por página, encabezados sin saltos de nivel y los landmarks `header`, `nav`, `main` y `footer`.
+  - Un enlace "Saltar al contenido" al principio de la página.
+- **Imágenes:** con `alt` descriptivo y traducido. Las decorativas llevan `alt=""`.
+- **Contraste:** al menos 4,5:1 en texto normal y 3:1 en texto grande e iconos.
+  - Usa solo los tokens de color de marca que ya están validados.
+  - `dandelion` y `cornflower` no deben usarse como color de texto sobre `cream`.
+- **Teclado:**
+  - Todo lo interactivo debe poder alcanzarse y usarse con el teclado.
+  - El foco tiene que verse (no se quita `outline` sin dar una alternativa).
+  - Usa `<button>` para acciones y `<a>` para navegar.
+- **Mapas:**
+  - Todo lo que muestra el mapa debe estar también en una lista o tabla accesible.
+  - El mapa tiene un título accesible y no debe atrapar el foco.
+- **Movimiento:** respeta `prefers-reduced-motion`.
+- **Formularios:** cada campo tiene su `<label>` asociado, y los errores son descriptivos y se anuncian a los lectores de pantalla.

@@ -1,0 +1,18 @@
+---
+description: Reglas base de Synurbia y ritual de sesión
+alwaysApply: true
+---
+
+# Reglas base
+
+- La fuente de verdad son `AGENTS.md` (las reglas) y `docs/ROADMAP.md` (el estado). Léelos si no están en el contexto.
+- Responde al autor en castellano. El código, los identificadores y los commits van en inglés.
+- **Al empezar una sesión:**
+  - Indica la fase y la tarea activas según `docs/ROADMAP.md` y el `tasks.md` de la spec activa.
+  - Confirma la tarea con el autor antes de editar.
+- **Al cerrar una sesión:**
+  - Marca las tareas hechas.
+  - Actualiza el "Estado" y el "Registro de sesiones" del ROADMAP.
+  - Propón un commit con el formato Conventional Commits.
+- No amplíes el alcance más allá de la tarea. Si detectas algo fuera de ella, anótalo como propuesta y no lo implementes.
+- Ante una duda que cambie el resultado, pregunta en lugar de suponer.

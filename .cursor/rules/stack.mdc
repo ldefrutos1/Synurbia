@@ -1,0 +1,22 @@
+---
+description: Convenciones técnicas del stack (Astro, TypeScript, Tailwind y Leaflet)
+globs: src/**, astro.config.*, package.json, tailwind.config.*, tsconfig.json
+alwaysApply: false
+---
+
+# Stack
+
+- **Astro:**
+  - Se prefieren componentes `.astro`, que no envían JavaScript al navegador.
+  - Usa islas (`client:visible` o `client:idle`) solo para lo interactivo, como el mapa Leaflet.
+  - En la fase A la web es estática (SSG); no añadas SSR ni adaptadores sin un ADR.
+- **TypeScript:** en modo estricto, sin `any` implícito. Los tipos de contenido se derivan de los esquemas Zod en lugar de duplicarse.
+- **Datos:** importa siempre desde `src/lib/data/`. No se llama a `getCollection` ni se importa GeoJSON desde páginas o componentes.
+- **Estilos:**
+  - Tailwind con los tokens de marca (`forest`, `olive`, `cream`, `sand`, `cornflower`, `mallow`, `dandelion` y `sparrow`).
+  - No se escriben colores hex sueltos en los componentes.
+- **Leaflet:**
+  - Teselas de OpenStreetMap con su atribución visible.
+  - Leaflet se importa solo dentro de la isla del mapa.
+- **Dependencias:** usa pnpm. Antes de añadir un paquete, justifica por qué no basta con la plataforma o con lo que ya está instalado. Si el cambio es relevante, necesita un ADR.
+- **Rendimiento:** imágenes con `astro:assets` (formatos modernos y tamaños `responsive`). Objetivo de Lighthouse: 90 o más en todas las categorías.
