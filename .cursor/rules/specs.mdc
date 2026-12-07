@@ -15,5 +15,10 @@ alwaysApply: false
 - **`tasks.md`:**
   - Tareas `- [ ] Tn ...`, cada una de 2 horas como mucho y verificable.
   - Cada tarea indica qué `RA-n` cubre y cómo se comprueba.
-- El estado de la spec va en la cabecera: `Borrador`, `En revisión`, `Aprobada`, `Implementada`. **No se implementa una spec que no esté `Aprobada`.**
-- Si la implementación obliga a cambiar la spec, actualiza la spec primero y avisa al autor.
+- **Aprobación fichero a fichero y en orden:** `requirements.md`, `design.md` y `tasks.md`. No redactes un fichero hasta que el anterior esté `Aprobada`.
+- **Estados de cada fichero** (en su cabecera): `Borrador` → `En revisión` → `Aprobada`. `tasks.md` pasa a `Implementada` cuando todas sus tareas están hechas.
+  - Antes de pasar a `En revisión`, la revisión de la IA es obligatoria: en un chat nuevo, con la checklist del apartado 3 de `docs/methodology.md`, enumerando los problemas por gravedad sin corregirlos.
+  - En `En revisión` no modifiques el fichero salvo que el autor lo pida.
+  - **Nunca escribas `Aprobada`** ni rellenes «Aprobada por» o «Fecha de aprobación»: lo hace solo el autor.
+- **No se implementa una spec que no tenga sus tres ficheros aprobados.**
+- **Cambios en un fichero aprobado:** devuélvelo a `En revisión`, anota el cambio en su «Historial» (fecha, cambio, motivo y RA o tareas afectados) y avisa al autor. Si la implementación obliga a cambiar la spec, para la tarea hasta que el cambio esté aprobado.

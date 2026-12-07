@@ -1,10 +1,12 @@
-# Synurbia: hoja de ruta del MVP (Moratalaz, Madrid)
+# Synurbia: hoja de ruta
 
 > Documento guía del proyecto. Es la fuente de verdad sobre **qué** se construye y **en qué orden**.
 > El **cómo** se trabaja está en [`AGENTS.md`](../AGENTS.md) y [`docs/methodology.md`](methodology.md).
 > Hay que actualizar el **Estado** y el **Registro de sesiones** al final de cada sesión de trabajo.
 
-**Objetivo:** prototipo web profesional de biodiversidad urbana para Moratalaz, trilingüe (ES/EN/DE). Debe poder evolucionar hasta dar soporte a un programa educativo que se ofrezca a colegios y centros educativos, y ser fácil de mantener.
+**Objetivo a largo plazo:** web de biodiversidad urbana de Moratalaz (Madrid), trilingüe (ES/EN/DE), base de un programa educativo para colegios y centros educativos.
+
+**Primer entregable (Fase A):** sitio de la asociación Synurbia: esqueleto, identidad visual, portada, página de la asociación, páginas legales e i18n. Sin mapa ni fichas de biodiversidad.
 
 **Herramientas de desarrollo:** Cursor como herramienta principal y Codex como complemento. Las dos leen `AGENTS.md`, que es la fuente única de reglas.
 
@@ -14,81 +16,98 @@
 
 Leyenda: `[ ]` pendiente · `[~]` en curso · `[x]` hecho
 
-- [x] **F0. Metodología:** `AGENTS.md`, `.cursor/rules/`, `docs/methodology.md`, `docs/adr/0001-stack.md` y las plantillas de `specs/`.
-- [ ] **F1. Spec del MVP:** `specs/001-mvp/` (requirements, design y tasks), revisada y aprobada.
-- [ ] **F2. Andamiaje:** Astro con TypeScript, Tailwind, ESLint, Prettier, i18n es/en/de y tokens de marca.
-- [ ] **F3. Layout base:** cabecera con logo, navegación, selector de idioma, pie, páginas legales y home.
-- [ ] **F4. Capa de datos:** content collections con Zod, GeoJSON y `src/lib/data`.
-- [ ] **F5. Mapa:** componente Leaflet + OSM con capas que se pueden activar y desactivar, y la página de mapa general.
-- [ ] **F6. Apartados:** ruta de árboles, huertos, parques y aves, con contenido de Moratalaz en los tres idiomas.
-- [ ] **F7. Centros educativos:** página con la propuesta de valor y el formulario de contacto.
-- [ ] **F8. CI y despliegue:** GitHub Actions (lint, tipos, build, Playwright con axe) y Cloudflare Pages.
+### Fase A. Web de la asociación
+
+- [x] **A0. Metodología:** `AGENTS.md`, `.cursor/rules/`, `docs/methodology.md`, `docs/adr/0001-stack.md` y las plantillas de `specs/`.
+- [x] **A1. Spec de la web de la asociación:** `specs/001-mvp/` (requirements, design y tasks) redefinida al alcance de la asociación y aprobada.
+- [ ] **A2. Andamiaje y CI mínimo:** Astro con TypeScript, Tailwind, ESLint, Prettier, i18n es/en/de, tokens de marca y GitHub Actions (tipos, lint y build).
+- [ ] **A3. Carcasa:** cabecera con logo, navegación, selector de idioma, pie, portada, página de la asociación, páginas legales y 404.
+- [ ] **A4. Cierre:** Playwright con axe, Cloudflare Pages y Lighthouse. La analítica sin cookies es opcional.
+
+### Fase B. Biodiversidad de Moratalaz
+
+Fuera de esta fase A. Tendrá su propia spec (`requirements`, `design` y `tasks`) antes de implementarse.
+
+- [ ] Spec de la biodiversidad (ruta de árboles, huertos, parques, aves, mapa y contenido de Moratalaz).
+- [ ] Capa de datos: content collections, GeoJSON y `src/lib/data`.
+- [ ] Mapa con capas y alternativa en lista.
+- [ ] Apartados y fichas de árboles, huertos, parques y aves.
+- [ ] Contenido de Moratalaz en los tres idiomas, con fuentes externas citadas.
+
+### Fase C. Colegios con usuarios (si el proyecto cuaja)
+
+- [ ] Página con la propuesta de valor y el formulario de contacto (ADR del proveedor).
+- [ ] Autenticación y datos por colegio (Supabase en la UE u otra opción del ADR).
 
 ---
 
 ## 1. Tecnología
 
-### Fase A: MVP (coste aproximado de 0 euros más el dominio)
+### Fase A: web de la asociación (coste aproximado de 0 euros más el dominio)
 
 - **Framework:** [Astro](https://astro.build) con TypeScript. Genera una web estática rápida y accesible, tiene i18n nativo y content collections validadas con Zod, y permite añadir partes de servidor (SSR) más adelante sin reescribir nada.
 - **Estilos:** Tailwind CSS con los colores del logo como tokens de diseño. Tipografías autoalojadas con Fontsource (sin Google Fonts, por el RGPD): "Lexend" para títulos y "Source Sans 3" para el texto.
-- **Mapas:** Leaflet con teselas de OpenStreetMap (gratis, sin clave de API). Los datos van en GeoJSON dentro del repositorio.
-- **Datos abiertos:** el portal [datos.madrid.es](https://datos.madrid.es), con el inventario de arbolado urbano (distrito 14, Moratalaz), parques y huertos urbanos. Se depuran a mano en el MVP.
+- **Contenido:** páginas editoriales en Markdown (asociación, aviso legal, privacidad y accesibilidad). La identidad pública (nombre, URL, correo, denominación, NIF o CIF y domicilio) vive en un único módulo de configuración.
 - **Hosting:** Cloudflare Pages conectado a GitHub (`ldefrutos1/Synurbia`). Es gratuito, tiene HTTPS y genera una vista previa por cada pull request. La alternativa equivalente es Netlify.
 - **Dominio:** `synurbia.es` o `.org`, en un registrador español (por ejemplo DonDominio) o en Cloudflare Registrar.
-- **Analítica:** Cloudflare Web Analytics, sin cookies y por tanto sin banner de consentimiento.
-- **Calidad:** GitHub Actions ejecuta en cada pull request la comprobación de tipos, ESLint, Prettier, la validación de esquemas, la compilación y pruebas de humo con Playwright y axe.
+- **Analítica:** Cloudflare Web Analytics, sin cookies, opcional y sin banner de consentimiento.
+- **Calidad:** GitHub Actions ejecuta en cada pull request la comprobación de tipos, ESLint, Prettier, la compilación y pruebas de humo con Playwright y axe.
 
-### Fase B: colegios con usuarios (si el proyecto cuaja)
+### Fase B: biodiversidad de Moratalaz
 
-- Supabase en la región UE (Frankfurt): autenticación con correo y contraseña, Postgres con PostGIS y seguridad por fila (RLS) para separar los datos de cada colegio.
+Se añade sobre el sitio de la Fase A, sin reescribir la carcasa. El detalle (mapas Leaflet/OSM, GeoJSON, inventarios municipales, fichas con fuentes) se fija en la spec de esa fase.
+
+### Fase C: colegios con usuarios
+
+- Supabase en la región UE (Frankfurt), u otra opción del ADR: autenticación, Postgres con PostGIS y seguridad por fila (RLS).
 - Astro en modo híbrido (SSR solo en `/app/*`) con el adaptador correspondiente.
 - Si se exige soberanía UE estricta, se puede migrar el hosting a un proveedor europeo (Scaleway o Clever Cloud).
-- **Regla de diseño clave:** toda la lectura de datos pasa por `src/lib/data/`. En la fase B solo cambia esa capa (de ficheros a Supabase).
+- **Regla de diseño clave:** toda la lectura de datos pasa por `src/lib/data/`. En la Fase C solo cambia esa capa (de ficheros a Supabase).
 
 ```mermaid
 flowchart LR
-  subgraph faseA [Fase A - MVP estatico]
-    Content["Markdown y GeoJSON en el repo"] --> DataLayer["src/lib/data"]
+  subgraph faseA [Fase A - Web asociacion]
+    Pages["Markdown editorial"] --> DataLayer["src/lib/data"]
     DataLayer --> Astro["Astro SSG"]
     Astro --> CF["Cloudflare Pages"]
   end
-  subgraph faseB [Fase B - Colegios]
-    Supabase["Supabase UE: Auth, Postgres y PostGIS"] --> DataLayer2["src/lib/data"]
-    DataLayer2 --> AstroHybrid["Astro hibrido: /app con login"]
+  subgraph faseB [Fase B - Biodiversidad]
+    Content["Markdown, GeoJSON y mapa"] --> DataLayerB["src/lib/data"]
+    DataLayerB --> AstroB["Astro SSG"]
   end
-  faseA -.->|"solo cambia la capa de datos"| faseB
+  subgraph faseC [Fase C - Colegios]
+    Supabase["Supabase UE"] --> DataLayerC["src/lib/data"]
+    DataLayerC --> AstroHybrid["Astro hibrido: /app con login"]
+  end
+  faseA -->|"se añade el contenido del barrio"| faseB
+  faseB -.->|"solo cambia la capa de datos"| faseC
 ```
 
 ---
 
-## 2. Diseño del MVP
+## 2. Diseño
 
-**Apartados** (con rutas traducidas, por ejemplo `/es/arboles`, `/en/trees` y `/de/baeume`):
+### Fase A: web de la asociación
 
-- **Inicio:** presentación de Synurbia, acceso a los apartados y un mapa resumen.
-- **Ruta de árboles:** un itinerario a pie de unas 8 a 10 paradas, con el mapa, la línea del recorrido y paradas numeradas. Cada especie tiene su ficha (nombre común y científico, cómo reconocerla, curiosidades, estación) y la ruta se puede imprimir para salidas escolares.
-- **Huertos urbanos:** mapa y fichas (ubicación, gestión y cómo participar).
-- **Parques:** por ejemplo la Cuña Verde de O'Donnell y el Parque de Moratalaz, con superficie, especies destacadas y accesibilidad.
-- **Fauna (aves):** unas 10 especies comunes, como el gorrión común, el mirlo, la urraca, la paloma torcaz, el vencejo, el colirrojo tizón, el carbonero, el verdecillo, el estornino negro y la cotorra argentina (invasora). Cada una tiene ficha, temporada y dónde verla.
-- **Mapa general:** todas las capas, que se pueden activar y desactivar.
-- **Para centros educativos:** la propuesta de valor y un formulario de contacto (Formspree o Web3Forms).
-- **Páginas legales:** aviso legal, privacidad y accesibilidad.
+**Apartados:**
 
-**Estructura del proyecto:**
+- **Portada:** presentación de Synurbia.
+- **Asociación:** qué es Synurbia, ámbito (Moratalaz) y correo. Sin equipo, noticias ni histórico.
+- **Páginas legales:** aviso legal, privacidad y accesibilidad. El correo, la denominación, el NIF o CIF y el domicilio se leen de la configuración única del sitio.
+- **Idiomas:** castellano por defecto, inglés y alemán con sus propias direcciones.
+
+**Estructura prevista (Fase A):**
 
 ```
 src/
-  content/                      # colecciones validadas con Zod
-    species/{es,en,de}/*.md     # árboles y aves (campo type)
-    places/{es,en,de}/*.md      # huertos y parques
-    routes/{es,en,de}/*.md      # ruta de árboles
-  data/geo/*.geojson            # geometrías comunes a todos los idiomas, enlazadas por id
-  i18n/{es,en,de}.json + routes.ts   # textos de la interfaz y slugs traducidos
-  lib/data/                     # única puerta de acceso a los datos
-  components/                   # Map (isla Leaflet), SpeciesCard, LayerToggle...
-  layouts/  pages/[lang]/...
-public/brand/                   # logo optimizado y favicon
+  content/pages/{es,en,de}/*.md   # asociación, aviso legal, privacidad y accesibilidad
+  i18n/{es,en,de}.json + routes.ts
+  config/site.ts                  # identidad pública
+  lib/data/                       # única puerta de acceso a los datos
+  views/  components/  layouts/  pages/[lang]/
+public/brand/                     # logo optimizado y favicon
+assets/brand/                     # logo original (fuente maestra; no se sirve)
+specs/  docs/
 ```
 
 **Identidad visual** (sacada de `assets/brand/logo-original.jpeg`; los valores se ajustan con un selector de color):
@@ -96,8 +115,20 @@ public/brand/                   # logo optimizado y favicon
 - `forest` #2F5A2E para contornos, cabecera y texto fuerte.
 - `olive` #6E8B4E para la marca y los títulos.
 - `cream` #F6EFC9 y `sand` #E9DC9A para los fondos.
-- Acentos: `cornflower` #7FB6D5 (aves), `mallow` #C98BB3 (huertos), `dandelion` #E3B52F (árboles) y `sparrow` #B07A3F.
-- Cada apartado tiene su color de acento, también en el mapa. Todas las combinaciones deben cumplir el contraste WCAG 2.1 AA.
+- Acentos: `cornflower` #7FB6D5, `mallow` #C98BB3, `dandelion` #E3B52F y `sparrow` #B07A3F.
+- Todas las combinaciones deben cumplir el contraste WCAG 2.1 AA.
+
+### Fase B: biodiversidad de Moratalaz (resumen; el detalle va en su spec)
+
+- Ruta de árboles (unas 8 a 10 paradas, imprimible), huertos urbanos, parques y aves del barrio.
+- Mapa del barrio con capas activables y la misma información en lista.
+- Fichas con `verified` (`pendiente` / `realizado`) y fuentes externas citadas cuando el dato no es propio del autor.
+- Barrio en la URL (por ejemplo `/es/moratalaz/arboles`).
+
+### Fase C: centros educativos (resumen)
+
+- Propuesta de valor y formulario de contacto. El proveedor se decide en un ADR antes de implementarlo.
+- Cuentas de colegio con usuario y contraseña, cuando el proyecto lo justifique.
 
 ---
 
@@ -107,7 +138,7 @@ public/brand/                   # logo optimizado y favicon
   - `requirements.md`: historias de usuario y criterios de aceptación (EARS o Given/When/Then).
   - `design.md`: arquitectura, modelo de datos e interfaz.
   - `tasks.md`: tareas pequeñas que se pueden marcar como hechas. La IA implementa contra estas tareas, no a partir de prompts sueltos.
-- **Flujo de trabajo:** idea, spec (la redacta la IA y la revisa una persona), plan, rama `feat/...`, implementación, pull request con vista previa, CI en verde, revisión y merge.
+- **Flujo de trabajo:** idea; spec, con sus tres ficheros aprobados uno a uno y en orden (los redacta la IA, los revisa primero la IA en un chat nuevo y los aprueba el autor); rama `feat/...`; implementación; pull request con vista previa; CI en verde; revisión y merge.
 - **Reglas para la IA:**
   - `AGENTS.md` es la fuente única que leen Cursor y Codex: contexto, comandos, convenciones y prohibiciones (inventar datos de especies, añadir dependencias sin justificarlo, saltarse la i18n).
   - `.cursor/rules/*.mdc` son reglas cortas, limitadas a ciertos ficheros y que remiten a `AGENTS.md`: `stack`, `i18n`, `content`, `a11y` y `specs`.
@@ -115,7 +146,7 @@ public/brand/                   # logo optimizado y favicon
   - Conventional Commits.
   - Decisiones de arquitectura como ADR en `docs/adr/`.
   - Cambios pequeños y revisables; antes de dar algo por terminado deben pasar lint, comprobación de tipos y build.
-  - Datos científicos con fuente citada (SEO/BirdLife, inventario municipal).
+  - Datos científicos con fuente citada cuando entre la Fase B.
   - Revisión humana obligatoria de las traducciones y del contenido educativo.
 - **Continuidad entre sesiones:** este `ROADMAP.md` (estado y registro) junto con los `tasks.md` de cada spec. Ninguna sesión depende de la memoria del chat.
 
@@ -123,10 +154,9 @@ public/brand/                   # logo optimizado y favicon
 
 ## 4. Implementación
 
-Primero se escribe la spec `001-mvp` y después se implementa siguiendo sus tareas, fase a fase (F2 a F8), con una rama y un pull request por fase.
+Primero se redefine la spec de la Fase A (web de la asociación) y después se implementa siguiendo sus tareas, con una rama y un pull request por bloque (A2, A3, A4). La Fase B tendrá su propia spec antes de empezar.
 
 - **Requisitos previos:** Node 20 LTS o superior y pnpm.
-- **Datos:** los de Moratalaz son una primera versión. Se extraen de datos abiertos cuando es posible y se marcan como `verified: false` hasta que una persona los revise.
 
 ---
 
@@ -136,3 +166,8 @@ Al final de cada sesión, añade una entrada con la fecha, lo que se hizo, las d
 
 - **2026-12-07:** plan inicial aprobado. Decisiones: Moratalaz; ES/EN/DE; contenido mantenido por el autor (en el futuro, usuarios de colegios con login); hosting gratuito en la fase A y UE en la fase B; logo en `Logo.jpeg`. **Siguiente paso:** F0 (metodología).
 - **2026-12-07 (F0):** creada la base de la metodología: `AGENTS.md`, `.cursor/rules/` (core, specs, i18n, content, a11y, stack), `docs/methodology.md`, los ADR (plantilla y 0001-stack), las plantillas de specs, la plantilla de pull request y la higiene del repositorio. Decisiones: documentación en castellano y código y commits en inglés; rama `main`; licencia propietaria; logo movido a `assets/brand/logo-original.jpeg`. **Siguiente paso:** F1, redactar `specs/001-mvp/requirements.md` en modo Plan.
+- **2026-12-07 (F1, requisitos):** reordenadas las fases del MVP público (F1–F8) y dejados los centros educativos en F9. Escrito `specs/001-mvp/requirements.md` en borrador. Decisiones: página breve de la asociación; correo y datos legales en `src/config/site.ts`; carbonero y vencejo sin especie concreta; como máximo 10 huertos, los primeros por nombre si la fuente lista más. **Siguiente paso:** revisión humana de los requisitos y, si se aprueban, redactar `design.md` en modo Plan.
+- **2026-12-07 (F1, diseño):** escrito `specs/001-mvp/design.md` en borrador. Decisiones: especie compartida entre barrios; foto del árbol en el ejemplar; avistamiento por barrio; barrio en la URL (`/es/moratalaz/arboles`); sin máximo de huertos; la ficha de relleno puede ir sin fuente. Ajustados RA-13, RA-14, RA-21, RA-23 y RA-33. **Siguiente paso:** redactar `tasks.md` y, con los tres ficheros revisados, el commit de F1.
+- **2026-12-07 (F1, tareas):** escrito `specs/001-mvp/tasks.md` en borrador, con 32 tareas de F2 a F8. **Siguiente paso:** revisión humana de requisitos, diseño y tareas. Si se aprueban, commit de F1 y empezar T1 en `feat/F2-scaffold`.
+- **2026-12-07 (recorte de alcance):** la Fase A pasa a ser solo la web de la asociación (esqueleto, diseño, i18n, legales y cierre). La biodiversidad de Moratalaz (mapa, fichas y contenido) pasa a la Fase B, con su propia spec más adelante. Los colegios con login quedan en la Fase C. Actualizados `docs/ROADMAP.md`, `AGENTS.md` y `README.md`. **Siguiente paso:** redefinir la spec de la Fase A (web de la asociación) a partir de lo ya escrito en `specs/001-mvp/`.
+- **2026-12-08 (A1, aprobación):** aprobados `requirements.md`, `design.md` y `tasks.md` de `specs/001-mvp/` (web de la asociación, A2–A4, T1–T18). A1 queda hecha. **Siguiente paso:** T1 en `feat/A2-scaffold`.

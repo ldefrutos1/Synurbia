@@ -16,19 +16,27 @@ specs/
 ## Cómo crear una spec
 
 1. Copia `_template/` en `specs/NNN-nombre-corto/`, con el siguiente número libre de tres cifras.
-2. Redacta `requirements.md` con la IA en modo Plan y revísalo.
-3. Redacta `design.md` y revísalo.
-4. Genera `tasks.md` y cambia el estado a `Aprobada`.
-5. Implementa las tareas una a una en una rama `feat/...`.
+2. Los tres ficheros se aprueban **uno a uno y en orden**: `requirements.md`, después `design.md` y después `tasks.md`. No se redacta un fichero hasta que el anterior está `Aprobada`.
+3. Para cada fichero:
+   1. **Redacción** (`Borrador`): la IA lo redacta con el autor en modo Plan y pregunta lo que no esté claro.
+   2. **Revisión de la IA** (obligatoria): en un chat nuevo, la IA lo revisa con la checklist del apartado 3 de [`docs/methodology.md`](../docs/methodology.md) y enumera los problemas por gravedad, sin corregirlos. Después el fichero pasa a `En revisión`.
+   3. **Revisión del autor**: decide qué problemas se corrigen. Cuando está conforme, cambia el estado a `Aprobada` y rellena «Aprobada por» y «Fecha de aprobación».
+4. Con los tres ficheros aprobados, la spec está aprobada y se implementan las tareas una a una en una rama `feat/...`.
 
 ## Estados
 
-`Borrador` → `En revisión` → `Aprobada` → `Implementada`
+Cada fichero tiene su propio estado en la cabecera:
 
-Una spec que no esté `Aprobada` no se implementa.
+- `Borrador`: la IA lo está redactando con el autor.
+- `En revisión`: la revisión de la IA está hecha y el autor lo está revisando. La IA no lo modifica salvo que el autor se lo pida.
+- `Aprobada`: lo ha aprobado el autor. **Solo el autor escribe este estado**; la IA nunca lo hace.
+
+La spec está **aprobada** cuando lo están sus tres ficheros, e **implementada** cuando todas sus tareas están marcadas; entonces `tasks.md` pasa a `Implementada`. Una spec que no esté aprobada no se implementa.
+
+**Cambios en un fichero aprobado:** el fichero vuelve a `En revisión`, el cambio se anota en su sección «Historial» (fecha, cambio, motivo y RA o tareas afectados) y el autor lo vuelve a aprobar. Si el cambio aparece durante la implementación, se para la tarea hasta que esté aprobado.
 
 ## Índice
 
 | Número | Nombre | Estado |
 | --- | --- | --- |
-| 001 | mvp | Pendiente (F1) |
+| 001 | mvp | Requisitos, diseño y tareas `Aprobada` (A1) |

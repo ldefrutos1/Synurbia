@@ -1,7 +1,9 @@
 # NNN. Nombre: diseño
 
 - **Estado:** Borrador
-- **Requisitos:** [requirements.md](requirements.md)
+- **Aprobada por:** 
+- **Fecha de aprobación:** 
+- **Requisitos:** [requirements.md](requirements.md) (tienen que estar aprobados antes de redactar este fichero)
 
 ## Resumen
 
@@ -32,3 +34,11 @@ Esquemas (campos, tipos, obligatoriedad) y de dónde salen los datos.
 ## Cómo se prueba
 
 - Comprobaciones automáticas (check, lint, build, Playwright con axe) y revisión manual.
+
+## Historial
+
+Cambios hechos después de la primera revisión. Un cambio en un fichero aprobado lo devuelve a `En revisión`.
+
+| Fecha | Cambio | Motivo | Afecta a |
+| --- | --- | --- | --- |
+| | | | |

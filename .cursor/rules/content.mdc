@@ -7,12 +7,16 @@ alwaysApply: false
 # Contenido y datos
 
 - **Rigor:** nunca inventes nombres científicos, ubicaciones, coordenadas, medidas, fechas ni datos ecológicos.
-  - Si no tienes una fuente fiable, deja el campo vacío y avísalo.
+  - Solo escribes datos tomados de una fuente externa, y siempre la citas. Si no tienes una fuente fiable ni un dato propio del autor, deja el campo vacío y avísalo.
   - Fuentes preferentes: [datos.madrid.es](https://datos.madrid.es), SEO/BirdLife, GBIF, el Real Jardín Botánico (CSIC) y Wikipedia solo como apoyo.
-- **Campos obligatorios en el frontmatter:**
-  - `sources`: una lista con `title` y `url`.
-  - `verified`: `false` hasta que una persona lo revise.
-  - `translationStatus`: `draft` o `reviewed`. Va en `en` y `de`.
+- **Campos obligatorios en el frontmatter** (el detalle y las excepciones están en el apartado 7.2 de `AGENTS.md`):
+  - `sources` (lista con `title`, `url` y `accessed`, la fecha de consulta `AAAA-MM-DD`; además `author` y `license` cuando la licencia exige atribución, como CC BY 4.0 en los datos del Ayuntamiento de Madrid): obligatorio cuando la ficha usa datos de una fuente externa. Los datos propios del autor no llevan fuente.
+  - `verified` (`pendiente` hasta que una persona lo revise, `realizado` después): en todas las fichas de `species`, `specimens`, `sightings`, `places` y `routes`. En el MVP se publican todas.
+  - Nunca rellenes `sources` con una fuente genérica o inventada.
+  - `translationStatus` (`draft` o `reviewed`): en todas las colecciones y en los tres idiomas. En `es` indica si el texto original está revisado.
+- **Excepciones:**
+  - Fichas de relleno (`placeholder: true`): dejan vacíos los campos de hecho y no se publican.
+  - `pages` y `barrios`: textos editoriales, sin `sources` ni `verified`.
 - **Mismo `id` en los tres idiomas:**
   - Una entrada tiene el mismo `id` y el mismo nombre de fichero en `es/`, `en/` y `de/`.
   - Los datos que no dependen del idioma (coordenadas, nombre científico, categoría) deben coincidir en los tres.

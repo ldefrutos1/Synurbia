@@ -1,10 +1,10 @@
 # Synurbia
 
-Web de biodiversidad urbana del barrio de **Moratalaz (Madrid)**: ruta de árboles, huertos urbanos, parques y aves.
-Es la base de un programa educativo de biodiversidad urbana dirigido a colegios y centros educativos.
+Web de la asociación **Synurbia**, de biodiversidad urbana en **Moratalaz (Madrid)**.
+El primer entregable es el sitio de la asociación. Más adelante se añadirán la ruta de árboles, los huertos, los parques y las aves, y un programa educativo dirigido a colegios y centros educativos.
 
 - Idiomas: castellano, inglés y alemán.
-- Estado: MVP en construcción. Consulta [`docs/ROADMAP.md`](docs/ROADMAP.md).
+- Estado: Fase A (web de la asociación) en construcción. Consulta [`docs/ROADMAP.md`](docs/ROADMAP.md).
 
 ## Documentación
 
@@ -18,12 +18,13 @@ Es la base de un programa educativo de biodiversidad urbana dirigido a colegios 
 
 ## Stack
 
-Astro + TypeScript, Tailwind CSS, Leaflet con OpenStreetMap, y despliegue en Cloudflare Pages.
+Astro + TypeScript, Tailwind CSS y despliegue en Cloudflare Pages.
+En la Fase B se añadirán Leaflet con OpenStreetMap y el contenido del barrio.
 La justificación está en [ADR-0001](docs/adr/0001-stack.md).
 
 ## Desarrollo local
 
-Disponible a partir de la fase F2. Requisitos: Node 20 LTS o superior y pnpm.
+Disponible a partir del andamiaje (A2). Requisitos: Node 20 LTS o superior y pnpm.
 
 ```bash
 pnpm install

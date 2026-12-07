@@ -8,7 +8,8 @@ alwaysApply: false
 
 - **Astro:**
   - Se prefieren componentes `.astro`, que no envían JavaScript al navegador.
-  - Usa islas (`client:visible` o `client:idle`) solo para lo interactivo, como el mapa Leaflet.
+  - No hay framework de interfaz (ni React, ni Vue, ni Svelte). Lo interactivo, como el mapa Leaflet, es un componente `.astro` con un `<script>` de TypeScript. Las directivas `client:*` no se usan, porque solo valen para componentes de un framework.
+  - El JavaScript pesado se carga con `import()` dinámico solo cuando hace falta (por ejemplo, Leaflet al entrar el mapa en pantalla).
   - En la fase A la web es estática (SSG); no añadas SSR ni adaptadores sin un ADR.
 - **TypeScript:** en modo estricto, sin `any` implícito. Los tipos de contenido se derivan de los esquemas Zod en lugar de duplicarse.
 - **Datos:** importa siempre desde `src/lib/data/`. No se llama a `getCollection` ni se importa GeoJSON desde páginas o componentes.
@@ -17,6 +18,6 @@ alwaysApply: false
   - No se escriben colores hex sueltos en los componentes.
 - **Leaflet:**
   - Teselas de OpenStreetMap con su atribución visible.
-  - Leaflet se importa solo dentro de la isla del mapa.
+  - Leaflet se importa solo dentro del script del componente del mapa.
 - **Dependencias:** usa pnpm. Antes de añadir un paquete, justifica por qué no basta con la plataforma o con lo que ya está instalado. Si el cambio es relevante, necesita un ADR.
 - **Rendimiento:** imágenes con `astro:assets` (formatos modernos y tamaños `responsive`). Objetivo de Lighthouse: 90 o más en todas las categorías.
