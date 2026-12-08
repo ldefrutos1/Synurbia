@@ -1,0 +1,18 @@
+---
+description: Internacionalización es/en/de en páginas y componentes
+globs: src/**/*.{astro,ts,tsx}, src/i18n/**
+alwaysApply: false
+---
+
+# Internacionalización
+
+- Los idiomas son `es` (por defecto), `en` y `de`. Todas las rutas llevan el prefijo de idioma: `/es/...`, `/en/...` y `/de/...`.
+- **Textos de interfaz:**
+  - Van en `src/i18n/{es,en,de}.json` y se usan a través del helper de traducción (`t(lang, 'key')`), nunca escritos directamente en el código.
+  - Las claves están en inglés y con notación de puntos: `nav.trees` o `map.layers.gardens`.
+- **Enlaces internos:**
+  - Los slugs traducidos se definen en `src/i18n/routes.ts`, por ejemplo `trees` corresponde a `arboles`, `trees` y `baeume`.
+  - Los enlaces se construyen con el helper de rutas, nunca concatenando cadenas a mano.
+- Al añadir una clave, añádela a los tres JSON a la vez. Si la traducción no está revisada, escribe la mejor versión y anótala en el pull request como pendiente de revisión humana.
+- Las fechas y los números se formatean con `Intl` según el idioma.
+- Usa el atributo `lang` correcto en `<html>` y las etiquetas `hreflang` alternativas en `<head>`.
