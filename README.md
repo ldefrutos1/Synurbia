@@ -24,11 +24,14 @@ La justificación está en [ADR-0001](docs/adr/0001-stack.md).
 
 ## Desarrollo local
 
-Disponible a partir del andamiaje (A2). Requisitos: Node 20 LTS o superior y pnpm.
+Disponible a partir del andamiaje (A2). Requisitos: Node 20 LTS o superior y pnpm 9 (`packageManager` en `package.json`; con Corepack: `corepack enable`).
 
 ```bash
 pnpm install
 pnpm dev
+pnpm check
+pnpm lint
+pnpm build
 ```
 
 ## Licencia

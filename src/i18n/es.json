@@ -1,0 +1,22 @@
+{
+  "nav": {
+    "home": "Inicio",
+    "about": "Quiénes somos",
+    "activities": "Actividades",
+    "contact": "Contacto"
+  },
+  "footer": {
+    "legalNotice": "Aviso legal",
+    "privacy": "Privacidad",
+    "accessibility": "Accesibilidad"
+  },
+  "a11y": {
+    "skipToContent": "Saltar al contenido"
+  },
+  "lang": {
+    "label": "Idioma",
+    "es": "Español",
+    "en": "English",
+    "de": "Deutsch"
+  }
+}

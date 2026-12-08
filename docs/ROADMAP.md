@@ -20,7 +20,7 @@ Leyenda: `[ ]` pendiente · `[~]` en curso · `[x]` hecho
 
 - [x] **A0. Metodología:** `AGENTS.md`, `.cursor/rules/`, `docs/methodology.md`, `docs/adr/0001-stack.md` y las plantillas de `specs/`.
 - [x] **A1. Spec de la web de la asociación:** `specs/001-mvp/` (requirements, design y tasks) redefinida al alcance de la asociación y aprobada.
-- [ ] **A2. Andamiaje y CI mínimo:** Astro con TypeScript, Tailwind, ESLint, Prettier, i18n es/en/de, tokens de marca y GitHub Actions (tipos, lint y build).
+- [x] **A2. Andamiaje y CI mínimo:** Astro con TypeScript, Tailwind, ESLint, Prettier, i18n es/en/de, tokens de marca y GitHub Actions (tipos, lint y build).
 - [ ] **A3. Carcasa:** cabecera con logo, navegación, selector de idioma, pie, portada, página de la asociación, páginas legales y 404.
 - [ ] **A4. Cierre:** Playwright con axe, Cloudflare Pages y Lighthouse. La analítica sin cookies es opcional.
 
@@ -171,3 +171,8 @@ Al final de cada sesión, añade una entrada con la fecha, lo que se hizo, las d
 - **2026-12-07 (F1, tareas):** escrito `specs/001-mvp/tasks.md` en borrador, con 32 tareas de F2 a F8. **Siguiente paso:** revisión humana de requisitos, diseño y tareas. Si se aprueban, commit de F1 y empezar T1 en `feat/F2-scaffold`.
 - **2026-12-07 (recorte de alcance):** la Fase A pasa a ser solo la web de la asociación (esqueleto, diseño, i18n, legales y cierre). La biodiversidad de Moratalaz (mapa, fichas y contenido) pasa a la Fase B, con su propia spec más adelante. Los colegios con login quedan en la Fase C. Actualizados `docs/ROADMAP.md`, `AGENTS.md` y `README.md`. **Siguiente paso:** redefinir la spec de la Fase A (web de la asociación) a partir de lo ya escrito en `specs/001-mvp/`.
 - **2026-12-08 (A1, aprobación):** aprobados `requirements.md`, `design.md` y `tasks.md` de `specs/001-mvp/` (web de la asociación, A2–A4, T1–T18). A1 queda hecha. **Siguiente paso:** T1 en `feat/A2-scaffold`.
+- **2026-12-08 (A2, T1):** andamiaje Astro 5 + TypeScript estricto + Tailwind 3 + ESLint + Prettier; scripts `check`, `lint` y `build` en verde. Decisiones: Astro 5 (Node 20) en lugar de Astro 7 (Node ≥22.23.4); `packageManager` pnpm 9.15.9. **Siguiente paso:** T2 (tokens de color y Fontsource).
+- **2026-12-08 (A2, T2):** ocho tokens de color en Tailwind; Lexend y Source Sans 3 autoalojadas con Fontsource (sin CDN). **Siguiente paso:** T3 (`src/config/site.ts`).
+- **2026-12-08 (A2, T3):** `src/config/site.ts` validado con Zod; campos vacíos, sin datos de ejemplo. **Siguiente paso:** T4 (i18n y rutas).
+- **2026-12-08 (A2, T4):** i18n es/en/de (`routes.ts`, JSON UI), prefijo de idioma y redirección `/` → `/es/`. **Siguiente paso:** T5 (GitHub Actions).
+- **2026-12-08 (A2, T5):** workflow CI (`check`, `lint`, `build`) con Node 20 y pnpm 9. A2 completa (T1–T5). **Siguiente paso:** T6 en `feat/A3-shell` (o seguir en esta rama hasta abrir el PR de A2).

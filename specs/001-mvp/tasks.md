@@ -10,19 +10,19 @@ Reglas: cada tarea es de 2 horas como mucho, se puede verificar e indica los RA 
 
 ## A2. Andamiaje y CI mínimo
 
-- [ ] **T1.** Crear el proyecto Astro con TypeScript estricto, Tailwind, ESLint, Prettier y los scripts `check`, `lint` y `build`.
+- [x] **T1.** Crear el proyecto Astro con TypeScript estricto, Tailwind, ESLint, Prettier y los scripts `check`, `lint` y `build`.
   - Cubre: calidad continua
   - Cómo se verifica: `pnpm check`, `pnpm lint` y `pnpm build` terminan sin errores.
-- [ ] **T2.** Definir los tokens de color del diseño (`forest`, `olive`, `cream`, `sand`, `cornflower`, `mallow`, `dandelion`, `sparrow`) y autoalojar Lexend y Source Sans 3 con Fontsource.
+- [x] **T2.** Definir los tokens de color del diseño (`forest`, `olive`, `cream`, `sand`, `cornflower`, `mallow`, `dandelion`, `sparrow`) y autoalojar Lexend y Source Sans 3 con Fontsource.
   - Cubre: identidad visual, privacidad (fuentes autoalojadas), accesibilidad (contraste de tokens)
   - Cómo se verifica: el build no pide fuentes a un CDN y los ocho tokens existen en la configuración de Tailwind.
-- [ ] **T3.** Añadir `src/config/site.ts`, validado con Zod, con `name`, `url`, `email`, `legalName`, `taxId` y `address`. Las cadenas vacías son válidas. Sin valores de ejemplo.
+- [x] **T3.** Añadir `src/config/site.ts`, validado con Zod, con `name`, `url`, `email`, `legalName`, `taxId` y `address`. Las cadenas vacías son válidas. Sin valores de ejemplo.
   - Cubre: configuración, RA-10, RA-11
   - Cómo se verifica: `pnpm check` pasa con los campos vacíos y el módulo no contiene un correo ni un NIF inventados.
-- [ ] **T4.** Crear `src/i18n/{es,en,de}.json`, `src/i18n/routes.ts` con la tabla de rutas del diseño, el prefijo de idioma y la redirección de `/` a `/es/`.
+- [x] **T4.** Crear `src/i18n/{es,en,de}.json`, `src/i18n/routes.ts` con la tabla de rutas del diseño, el prefijo de idioma y la redirección de `/` a `/es/`.
   - Cubre: i18n, RA-1, RA-2
   - Cómo se verifica: abrir `/` lleva a `/es/`. Las claves de ruta incluyen `asociacion`/`association`/`verein`, `actividades`/`activities`/`aktivitaeten`, `contacto`/`contact`/`kontakt` y las legales.
-- [ ] **T5.** Añadir el workflow de GitHub Actions que ejecuta `check`, `lint` y `build`.
+- [x] **T5.** Añadir el workflow de GitHub Actions que ejecuta `check`, `lint` y `build`.
   - Cubre: calidad continua
   - Cómo se verifica: el workflow existe y los tres comandos pasan en local.
 
@@ -73,7 +73,11 @@ Reglas: cada tarea es de 2 horas como mucho, se puede verificar e indica los RA 
 
 ## Notas de implementación
 
-Decisiones menores tomadas durante la implementación, desviaciones respecto al diseño, etc.
+- **T1:** Astro 5 (no 7): `create-astro` instaló Astro 7, que exige Node `>=22.23.4`; el proyecto documenta Node 20 LTS, así que se fijó Astro 5 + `@astrojs/tailwind` (Tailwind 3). `packageManager` fijado a pnpm 9.15.9 (pnpm 12 bloqueaba el install con `minimumReleaseAge` y `approve-builds`).
+- **T2:** Tokens en `tailwind.config.mjs`; Lexend y Source Sans 3 vía `@fontsource/*` en `src/styles/global.css` (pesos 400/600/700). Familias Tailwind: `font-sans` y `font-display`.
+- **T3:** `src/config/site.ts` con esquema Zod; todos los campos en `''`. `getSiteConfig` queda para T9.
+- **T4:** `routes.ts` + JSON UI es/en/de; i18n Astro con prefijo; `/` redirige a `/es/` (meta refresh en estático).
+- **T5:** CI en `.github/workflows/ci.yml` (Node 20, pnpm 9.15.9, `check`/`lint`/`build`).
 
 ## Historial
 
